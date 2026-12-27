@@ -55,9 +55,9 @@ Terraform 1.6 or later.
    terraform output name_servers
    ```
 
-3. **Keep email working.** The business email is Zoho Mail. Put Zoho's
-   values (MX, SPF, verification code, DKIM) into `terraform.tfvars` (see the
-   example file) and run
+3. **Keep email working.** The business email is Zoho Mail. Check that
+   `infra/mail.auto.tfvars` has all of Zoho's values (MX, SPF, verification
+   code, DKIM) and run
    `terraform apply -target=aws_route53_record.mx -target=aws_route53_record.apex_txt -target=aws_route53_record.zoho_dkim`
    before the next step, or mail stops arriving. Copy any other MX or TXT
    records from GoDaddy's DNS page too.

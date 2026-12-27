@@ -4,3 +4,12 @@ github_repo  = "shahbm08/TwoOneFour"
 
 # Only if this AWS account has no GitHub Actions OIDC provider yet:
 # create_github_oidc_provider = true
+
+# Business email (Zoho Mail). Copy these from Zoho's admin console:
+# Domains > twoonefour.com.au > Email configuration. Use exactly what Zoho
+# shows; the hosts differ by data centre (.com, .com.au, .eu, ...).
+# zoho_mx            = ["mx.zoho.com.au", "mx2.zoho.com.au", "mx3.zoho.com.au"]
+# zoho_spf_include   = "zoho.com.au"
+# zoho_verification  = "zoho-verification=zb00000000.zmverify.zoho.com.au"
+# zoho_dkim_selector = "zmail"
+# zoho_dkim_value    = "v=DKIM1; k=rsa; p=MIGf..."

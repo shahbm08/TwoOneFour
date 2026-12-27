@@ -59,8 +59,9 @@ Terraform 1.6 or later.
    `infra/mail.auto.tfvars` has all of Zoho's values (MX, SPF, verification
    code, DKIM) and run
    `terraform apply -target=aws_route53_record.mx -target=aws_route53_record.apex_txt -target=aws_route53_record.zoho_dkim`
-   before the next step, or mail stops arriving. Copy any other MX or TXT
-   records from GoDaddy's DNS page too.
+   before the next step, or mail stops arriving. Until then the domain's DNS
+   is hosted at Hostinger (GoDaddy only holds the registration), so also copy
+   any other records still in use from Hostinger's DNS zone.
 
 4. **Point GoDaddy at Route 53.** In GoDaddy, open Domain settings, then
    Nameservers, choose "I'll use my own nameservers", and enter the four from

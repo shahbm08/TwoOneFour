@@ -7,6 +7,7 @@
 # > Email configuration). Until zoho_mx is set, no mail records are created.
 #
 # These must be in Route 53 BEFORE GoDaddy is pointed at Route 53, or mail stops.
+# Until then the DNS is hosted at Hostinger, where the same records must exist.
 
 locals {
   mail_enabled = length(var.zoho_mx) > 0

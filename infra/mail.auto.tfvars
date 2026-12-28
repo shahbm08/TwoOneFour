@@ -9,5 +9,4 @@ zoho_spf_include  = "zohomail.in"
 zoho_mx           = ["mx.zoho.in", "mx2.zoho.in", "mx3.zoho.in"]
 
 zoho_dkim_selector = "zmail"
-# Still to fill in, copied from a live DNS lookup of zmail._domainkey.twoonefour.com.au:
-# zoho_dkim_value = "v=DKIM1; k=rsa; p=..."
+zoho_dkim_value    = "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCE0L1ucghgetzBp7ALaqbskfUZTHFLiy5UND01zPX2HKJug47y59bGmWvIR3mGWNXvST+3EKtSDt5AkBMGTpWuhebAMI0zmYhtF0G6Zop9ylTXAZM+4Kz5oJugApU+LRSoHtdbEC4xfgez0pZUCyilgsoIH9hku7ahQGmedbWYxQIDAQAB"

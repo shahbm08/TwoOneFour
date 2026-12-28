@@ -55,9 +55,13 @@ Terraform 1.6 or later.
    terraform output name_servers
    ```
 
-3. **Keep any email working.** If the domain has email at GoDaddy (or anywhere
-   else), copy those MX and TXT records from GoDaddy's DNS page into the new
-   Route 53 zone before the next step.
+3. **Keep email working.** The business email is Zoho Mail. Check that
+   `infra/mail.auto.tfvars` has all of Zoho's values (MX, SPF, verification
+   code, DKIM) and run
+   `terraform apply -target=aws_route53_record.mx -target=aws_route53_record.apex_txt -target=aws_route53_record.zoho_dkim`
+   before the next step, or mail stops arriving. Until then the domain's DNS
+   is hosted at Hostinger (GoDaddy only holds the registration), so also copy
+   any other records still in use from Hostinger's DNS zone.
 
 4. **Point GoDaddy at Route 53.** In GoDaddy, open Domain settings, then
    Nameservers, choose "I'll use my own nameservers", and enter the four from

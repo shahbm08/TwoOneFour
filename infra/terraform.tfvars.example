@@ -4,3 +4,5 @@ github_repo  = "shahbm08/TwoOneFour"
 
 # Only if this AWS account has no GitHub Actions OIDC provider yet:
 # create_github_oidc_provider = true
+
+# Business email (Zoho Mail) values live in mail.auto.tfvars.

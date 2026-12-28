@@ -25,3 +25,39 @@ variable "create_github_oidc_provider" {
   type        = bool
   default     = false
 }
+
+# Business email (Zoho Mail): see mail.tf. Copy the values from Zoho's admin
+# console. Leave zoho_mx empty to create no mail records.
+variable "zoho_mx" {
+  description = "Zoho's mail servers in priority order, e.g. [\"mx.zoho.com.au\", \"mx2.zoho.com.au\", \"mx3.zoho.com.au\"]. They get priorities 10, 20 and 50."
+  type        = list(string)
+  default     = []
+  validation {
+    condition     = length(var.zoho_mx) <= 3
+    error_message = "Zoho gives at most three MX hosts."
+  }
+}
+
+variable "zoho_spf_include" {
+  description = "The include: domain from Zoho's SPF record, e.g. zoho.com.au."
+  type        = string
+  default     = "zoho.com"
+}
+
+variable "zoho_verification" {
+  description = "Zoho's domain ownership TXT value, e.g. zoho-verification=zb12345678.zmverify.zoho.com.au."
+  type        = string
+  default     = ""
+}
+
+variable "zoho_dkim_selector" {
+  description = "The selector Zoho shows for DKIM (the part before ._domainkey), e.g. zmail."
+  type        = string
+  default     = ""
+}
+
+variable "zoho_dkim_value" {
+  description = "Zoho's DKIM TXT value, starting v=DKIM1; k=rsa; p=..."
+  type        = string
+  default     = ""
+}
